@@ -12,7 +12,7 @@ export default function ProyekCard({proyek}) {
         width={640} 
         height={420} 
         loading="eager"
-        className="h-auto w-full" />
+        className="aspect-[16/10] w-full object-cover object-top" />
         <CardHeader>
           <Badge variant={proyek.kategori.toLowerCase()}>{proyek.kategori}</Badge>
           <CardTitle className="text-lg text-primary">{proyek.judul}</CardTitle>
