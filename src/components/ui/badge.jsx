@@ -22,6 +22,7 @@ const badgeVariants = cva(
         css: "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
         javascript: "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200",
         php: "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-200",
+        "next.js": "bg-gray-600 text-white dark:bg-gray-500 dark:text-white",
       },
     },
     defaultVariants: {
