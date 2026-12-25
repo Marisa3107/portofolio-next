@@ -15,11 +15,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: { 
+  metadataBase: new URL("https://portofolio-next-marisa-al-zahra.vercel.app"),
+  title: {
     default: "Marisa Al Zahra | Portofolio",
-    template: "%s | Marisa Al Zahra"
+    template: "%s | Marisa Al Zahra",
   },
-  description: "Portofolio Marisa Al Zahra, siswa SMK calon Junior Web Developer di Kelas Industri UBIG",
+  description: "Portofolio Marisa Al Zahra, siswa SMK calon Junior Web Developer di Kelas Industri UBIG.",
+  openGraph: {
+    title: "Marisa Al Zahra | Portofolio",
+    description: "Portofolio Marisa Al Zahra, siswa SMK calon Junior Web Developer di Kelas Industri UBIG.",
+    url: "/",
+    siteName: "Portofolio Marisa Al Zahra",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -29,11 +38,11 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Navbar/>
+        <Navbar />
         {children}
         <Footer />
-        <Toaster position="top-center"></Toaster>
-        </body>
+        <Toaster position="top-center" />
+      </body>
     </html>
   );
 }

@@ -16,12 +16,24 @@ async function ambilProyek(slug) {
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
-    const item = await ambilProyek(slug); // Benerin: panggil fungsinya, bukan variabel 'proyek'
+    const item = await ambilProyek(slug); 
 
     if (!item) {
         return { title: "Proyek tidak ditemukan" };
     }
-    return { title: item.judul, description: item.deskripsi };
+    return {
+        title: item.judul,
+        description: item.deskripsi,
+        openGraph: {
+            title: item.judul,
+            description: item.deskripsi,
+            url: `/proyek/${slug}`,
+            siteName: "Portofolio Marisa Al Zahra",
+            locale: "id_ID",
+            type: "article",
+            images: [item.gambar_url],
+        },      
+    };
 }
 
 export default async function DetailProyek({ params }) {
