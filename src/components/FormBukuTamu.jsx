@@ -1,13 +1,22 @@
 "use client";
 import { useActionState } from "react";
+import { toast } from "sonner";
 import { kirimPesan } from "@/app/actions";
 import TombolKirim from "@/components/TombolKirim";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+async function kirimDanBeriTahu(stateSebelum, formData) {
+    const hasil = await kirimPesan(stateSebelum, formData);
+    if (hasil.berhasil) {
+        toast.success(hasil.berhasil);
+    }
+    return hasil;
+}
+
 export default function FormBukuTamu() {
-    const [state, formAction] = useActionState(kirimPesan, {});
+    const [state, formAction] = useActionState(kirimDanBeriTahu, {});
 
     return (
         <form action={formAction} className="space-y-4">
@@ -19,7 +28,7 @@ export default function FormBukuTamu() {
                 <Label htmlFor="pesan">Pesan</Label>
                 <Textarea id="pesan" name="pesan" defaultValue={state.pesan} rows={4} maxLength={300} placeholder="Tulis kesan atau sapaanmu" />
             </div>
-            <TombolKirim teks="Kirim Pesan"></TombolKirim>
+            <TombolKirim teks="Kirim Pesan" />
 
             {state.error && <p className="text-sm text-red-600">{state.error}</p>}
             {state.berhasil && <p className="text-sm font-medium text-primary">{state.berhasil}</p>}
