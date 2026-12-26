@@ -22,7 +22,7 @@ export default function FormProyek({ aksi, proyek, teksTombol }) {
             </div>
             <div className="space-y-2">
                 <Label htmlFor="kategori">Kategori</Label>
-                <Input id="kategori" name="kategori" placeholder="HTML, CSS, JavaScript, atau Next.js" defaultValue={state.proyek.kategori} />
+                <Input id="kategori" name="kategori" placeholder="HTML, CSS, JavaScript, PHP, atau Next.js" defaultValue={state.proyek.kategori} />
             </div>
             <div className="space-y-2">
                 <Label htmlFor="minggu">Minggu</Label>

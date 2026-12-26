@@ -69,5 +69,7 @@ dijelaskan di [docs/database.md](docs/database.md).
 | 14 | Data proyek tampil dari database dalam komponen shadcn/ui |
 | 15 | Buku tamu dan halaman kelola data |
 | 16 | Portofolio v4 full stack |
+
 ## Penulis
+
 Marisa Al Zahra, SMKN 1 BANGIL, Kelas Industri UBIG 2026/2027.

@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { sudahMasuk } from "@/lib/pin";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
-const daftarKategori = ["HTML", "CSS", "JavaScript", "Next.js"];
+const daftarKategori = ["HTML", "CSS", "JavaScript", "PHP", "Next.js"];
 
 function bacaProyek(formData) {
     return {
@@ -28,7 +28,7 @@ function cekProyek(proyek) {
         return "Slug tidak boleh memakai spasi. Gunakan tanda hubung, contoh: buku-tamu.";
     }
     if (!daftarKategori.includes(proyek.kategori)) {
-        return "Kategori harus HTML, CSS, JavaScript, atau Next.js.";
+        return "Kategori harus HTML, CSS, JavaScript, PHP, atau Next.js.";
     }
     if (!proyek.gambar_url.startsWith("/proyek/")) {
         return "Alamat gambar harus diawali /proyek/, contoh: /proyek/proyek-buku-tamu.png.";
